@@ -1,0 +1,34 @@
+% setup-dark.tex -- dark background (#422222). Loaded by default; template-light.tex skips it.
+%
+% Trick: swap black and white. The deck uses black!N for every gray (faded
+% stack items, outlines, empty dots, axes) and fades glows to white, so with
+% black = cream and white = background those all invert to the right thing
+% (grays become muted cream, glows fade into the background).
+
+\definecolor{bgdark}{HTML}{422222}
+\definecolor{fgcream}{HTML}{F3E9E2}
+\definecolor{bgdeep}{HTML}{2E1717}   % frame-title bar
+
+\definecolor{black}{HTML}{F3E9E2}
+\definecolor{white}{HTML}{422222}
+
+% xcolor blends `X!N` (and `X!N!white`) with a hard-coded white, not the
+% named color, so point the RGB one at the background too. Without this,
+% black!8 etc. come out near-white. CMYK colors (yellow, dvipsnames) still
+% blend toward real white, which keeps the yellow glows bright.
+\makeatletter
+\def\XC@clr@rgb@white{0.2588,0.1333,0.1333}
+\makeatother
+
+% Dark teal is invisible on maroon; actual-content.tex uses \providecolor
+% for accent, so this definition wins.
+\definecolor{accent}{HTML}{8CC7C4}
+
+\setbeamercolor{normal text}{fg=fgcream, bg=bgdark}
+\setbeamercolor{background canvas}{bg=bgdark}
+\setbeamercolor{palette primary}{fg=fgcream, bg=bgdeep}
+\setbeamercolor{frametitle}{fg=fgcream, bg=bgdeep}
+\setbeamercolor{alerted text}{fg=mLightBrown}
+\setbeamercolor{footnote}{fg=fgcream!80!bgdark}
+
+\hypersetup{linkcolor=accent, citecolor=accent, urlcolor=accent}

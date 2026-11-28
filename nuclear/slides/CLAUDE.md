@@ -45,6 +45,18 @@ The below is records left by Claude of our iterative procedure of making the sli
   Each uses a fixed random seed. To change one, regenerate it rather than hand-editing.
 - Numbers and sources go in `\note{}` (hidden unless you enable `show notes`). Slides keep only punchline numbers.
 
+#### Dark background (2026-11-28)
+
+- The deck is dark by default: `#422222` background, cream text, frame titles on a darker maroon bar. A plain `latexmk` builds it.
+- The old light version is still available: `latexmk -jobname=X16580-26-light assets/template-light.tex`.
+- How `assets/setup-dark.tex` works:
+  - It swaps `black` (now cream) and `white` (now the background).
+  - It also redirects xcolor's hard-coded RGB white (`\XC@clr@rgb@white`) to the background. As a result `black!N` is N% cream over maroon: grays dim and glows fade into the background.
+  - CMYK colors such as `yellow!60` still blend toward real white, so the yellow glows stay bright.
+  - It redefines `accent` as light teal; `actual-content.tex` uses `\providecolor` for `accent` so that this works.
+- Because `X!N` now blends toward maroon, write light tints as explicit RGB. Example: `electronc` = RGB 102,102,255, the light blue electrons used to have.
+- Submarine missiles (`slbmc`) now use the electron color, at Arnav's request.
+
 #### Conventions
 
 - `stack` environment: items appear one by one; earlier items turn gray.

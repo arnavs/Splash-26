@@ -26,9 +26,10 @@
 
 \definecolor{proton}{RGB}{214,69,65}
 \definecolor{neutron}{RGB}{120,130,140}
-\definecolor{accent}{RGB}{35,55,59}   % metropolis dark teal
+\providecolor{accent}{RGB}{35,55,59}  % metropolis dark teal (setup-dark.tex may override)
 \definecolor{fusionc}{RGB}{52,120,190}  % blue: fusion side of the iron peak
 \definecolor{fissionc}{RGB}{225,120,35} % orange: fission side
+\definecolor{electronc}{RGB}{102,102,255} % electrons (= old blue!60 on white)
 
 %%% ===============================================================
 \section{Nuclear Physics}
@@ -75,8 +76,8 @@
         % electron "cloud"
         \foreach \a in {0,60,120}
         \draw[black!30,rotate=\a] (0,0) ellipse (2.4 and .9);
-        \fill[blue!60] (2.4,0) circle (2.5pt);
-        \fill[blue!60] ({2.4*cos(200)*cos(60)-.9*sin(200)*sin(60)},{2.4*cos(200)*sin(60)+.9*sin(200)*cos(60)}) circle (2.5pt);
+        \fill[electronc] (2.4,0) circle (2.5pt);
+        \fill[electronc] ({2.4*cos(200)*cos(60)-.9*sin(200)*sin(60)},{2.4*cos(200)*sin(60)+.9*sin(200)*cos(60)}) circle (2.5pt);
         % nucleus
         \node[p] at (0,0) {};        \node[n] at (.07,.04) {};
         \node[n] at (-.06,.05) {};   \node[p] at (.02,.1) {};
@@ -89,7 +90,7 @@
     \begin{column}{.55\textwidth}
       \begin{stack}
         \item A \textbf{nucleus} of \textcolor{proton}{protons} ($+$) and \textcolor{neutron}{neutrons} ($0$): the \emph{nucleons}
-        \item A cloud of \textcolor{blue!60}{electrons} ($-$) far outside it
+        \item A cloud of \textcolor{electronc}{electrons} ($-$) far outside it
         \item Nearly all the mass is in the nucleus
         \item The nucleus is $\sim 1/100{,}000$ the width of the atom: a pea in the middle of a football stadium
       \end{stack}
@@ -398,7 +399,7 @@
     \onslide<2->{\node[lbl] at (.3,1.5) {$\alpha$\ \ helium nucleus};
         \draw[-{Stealth[length=7pt]}, line width=2.5pt, proton] (.5,1.5) -- (2.95,1.5);}
     \onslide<3->{\node[lbl] at (.3,.5) {$\beta$\ \ electron};
-        \draw[-{Stealth[length=7pt]}, line width=2pt, blue!60] (.5,.5) -- (4.95,.5);}
+        \draw[-{Stealth[length=7pt]}, line width=2pt, electronc] (.5,.5) -- (4.95,.5);}
     \onslide<4->{\node[lbl] at (.3,-.5) {$\gamma$\ \ light};
         \draw[-{Stealth[length=7pt]}, line width=1.5pt, fissionc, decorate,
           decoration={snake, amplitude=2pt, segment length=8pt, post length=7pt}] (.5,-.5) -- (6.95,-.5);}
@@ -620,7 +621,7 @@
 %%% ===============================================================
 
 \definecolor{icbmc}{RGB}{190,60,50}    % land-based missiles
-\definecolor{slbmc}{RGB}{40,90,160}    % submarine-launched missiles
+\colorlet{slbmc}{electronc}          % submarine-launched missiles (same as electrons)
 \definecolor{bomberc}{RGB}{95,95,95}   % aircraft
 
 %%% --- The map -------------------------------------------------------
